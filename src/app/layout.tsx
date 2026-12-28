@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
-const siteUrl = "https://nexcore-app.com";
+const siteUrl = "https://www.nexcore-app.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

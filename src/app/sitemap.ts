@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPosts, industries } from "@/lib/site-data";
 
-const base = "https://nexcore-app.com";
+const base = "https://www.nexcore-app.com";
 
 export const dynamic = "force-static";
 

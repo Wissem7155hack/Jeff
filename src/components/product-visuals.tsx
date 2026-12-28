@@ -151,13 +151,13 @@ function EngagementScreen() {
 function FinancingScreen() {
   return (
     <>
-      <div className="checkout-product"><div className="checkout-art"><Sparkles size={25} /></div><div><span>Treatment package</span><strong>Complete skin plan</strong><p>3 treatment package</p></div><b>$840</b></div>
+      <div className="checkout-product"><div className="checkout-art"><Sparkles size={25} /></div><div><span>Treatment package</span><strong>Complete skin plan</strong><p>3 treatment package</p></div><b>—</b></div>
       <div className="payment-box">
         <strong>Choose how to pay</strong>
-        <label className="payment-choice selected"><span><i><Check size={11} /></i>Pay in full</span><b>$840</b></label>
+        <label className="payment-choice selected"><span><i><Check size={11} /></i>Pay in full</span><b>—</b></label>
         <label className="payment-choice"><span><i />Flexible payment option</span><b>View</b></label>
       </div>
-      <div className="order-summary"><span>Subtotal</span><b>$840</b><span>Points earned</span><b>+840</b><strong>Total</strong><strong>$840</strong></div>
+      <div className="order-summary"><span>Subtotal</span><b>—</b><span>Points earned</span><b>+—</b><strong>Total</strong><strong>—</strong></div>
       <button className="phone-primary">Complete purchase</button>
       <small className="secure-note">Secure mobile checkout</small>
     </>
@@ -167,12 +167,12 @@ function FinancingScreen() {
 function AnalyticsScreen() {
   return (
     <>
-      <div className="mobile-metric"><span>App revenue</span><strong>$28,640</strong><small><ArrowDownRight size={12} /> This month</small></div>
+      <div className="mobile-metric"><span>App revenue</span><strong>—</strong><small>Example screen</small></div>
       <div className="mini-chart"><i style={{ height: "28%" }} /><i style={{ height: "45%" }} /><i style={{ height: "38%" }} /><i style={{ height: "63%" }} /><i style={{ height: "54%" }} /><i style={{ height: "78%" }} /><i style={{ height: "92%" }} /></div>
-      <div className="phone-stats-grid"><div><Users size={16} /><span>Clients</span><strong>1,842</strong></div><div><Star size={16} /><span>Reviews</span><strong>164</strong></div><div><Gift size={16} /><span>Rewards</span><strong>326</strong></div><div><BarChart3 size={16} /><span>Orders</span><strong>218</strong></div></div>
+      <div className="phone-stats-grid"><div><Users size={16} /><span>Clients</span><strong>—</strong></div><div><Star size={16} /><span>Reviews</span><strong>—</strong></div><div><Gift size={16} /><span>Rewards</span><strong>—</strong></div><div><BarChart3 size={16} /><span>Orders</span><strong>—</strong></div></div>
       <div className="app-section-title"><strong>Recent activity</strong><span>Live</span></div>
-      <div className="activity-mini"><i className="pink" /><div><strong>New treatment purchase</strong><span>Just now</span></div><b>+$280</b></div>
-      <div className="activity-mini"><i className="green" /><div><strong>Reward redeemed</strong><span>3 min ago</span></div><b>Done</b></div>
+      <div className="activity-mini"><i className="pink" /><div><strong>New treatment purchase</strong><span>Just now</span></div><b>—</b></div>
+      <div className="activity-mini"><i className="green" /><div><strong>Reward redeemed</strong><span>3 min ago</span></div><b>—</b></div>
     </>
   );
 }
@@ -264,14 +264,14 @@ export function DashboardPreview() {
       <div className="dashboard-main">
         <div className="dashboard-head"><div><small>Monday, June 8</small><h3>Good morning, Jade</h3></div><button><Bell size={16} /></button></div>
         <div className="dashboard-metrics">
-          <div><span>App sales</span><strong>$28,640</strong><small className="positive">↑ 18.2% this month</small></div>
-          <div><span>Clients</span><strong>1,842</strong><small>38 new this month</small></div>
-          <div><span>Referrals</span><strong>94</strong><small className="positive">↑ 12 this month</small></div>
-          <div><span>Reviews</span><strong>164</strong><small>4.9 average rating</small></div>
+          <div><span>App sales</span><strong>—</strong><small>Example screen</small></div>
+          <div><span>Clients</span><strong>—</strong><small>Example screen</small></div>
+          <div><span>Referrals</span><strong>—</strong><small>Example screen</small></div>
+          <div><span>Reviews</span><strong>—</strong><small>Example screen</small></div>
         </div>
         <div className="dashboard-lower">
           <div className="dashboard-chart-card"><div className="card-heading"><div><b>Sales overview</b><small>App revenue over time</small></div><span>Last 30 days⌄</span></div><div className="large-chart"><div className="chart-labels"><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span></div><div className="chart-area"><i className="grid g1" /><i className="grid g2" /><i className="grid g3" /><svg viewBox="0 0 500 180" width="500" height="180" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pinkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e12c6a" stopOpacity=".28" /><stop offset="100%" stopColor="#e12c6a" stopOpacity="0" /></linearGradient></defs><path d="M0,150 C40,145 58,118 95,125 C130,132 145,88 185,98 C225,108 238,72 275,78 C318,85 330,43 375,54 C422,65 446,20 500,28 L500,180 L0,180 Z" fill="url(#pinkFill)" /><path d="M0,150 C40,145 58,118 95,125 C130,132 145,88 185,98 C225,108 238,72 275,78 C318,85 330,43 375,54 C422,65 446,20 500,28" fill="none" stroke="#e12c6a" strokeWidth="3" /></svg></div></div></div>
-          <div className="dashboard-activity"><div className="card-heading"><div><b>Recent activity</b><small>Live from your app</small></div><span>View all</span></div><div className="activity-list"><div><i className="sale"><ShoppingBag size={14} /></i><p><b>Package purchased</b><small>Amelia R. · just now</small></p><strong>+$280</strong></div><div><i className="review"><Star size={14} /></i><p><b>New clinic review</b><small>Sophie M. · 4 min ago</small></p><strong>5.0</strong></div><div><i className="reward"><Gift size={14} /></i><p><b>Reward redeemed</b><small>Ella T. · 11 min ago</small></p><strong>Done</strong></div><div><i className="member"><WalletCards size={14} /></i><p><b>New membership</b><small>Olivia K. · 18 min ago</small></p><strong>+$290</strong></div></div></div>
+          <div className="dashboard-activity"><div className="card-heading"><div><b>Recent activity</b><small>Live from your app</small></div><span>View all</span></div><div className="activity-list"><div><i className="sale"><ShoppingBag size={14} /></i><p><b>Package purchased</b><small>Example activity</small></p><strong>—</strong></div><div><i className="review"><Star size={14} /></i><p><b>New clinic review</b><small>Example activity</small></p><strong>—</strong></div><div><i className="reward"><Gift size={14} /></i><p><b>Reward redeemed</b><small>Example activity</small></p><strong>—</strong></div><div><i className="member"><WalletCards size={14} /></i><p><b>New membership</b><small>Example activity</small></p><strong>—</strong></div></div></div>
         </div>
       </div>
     </div>

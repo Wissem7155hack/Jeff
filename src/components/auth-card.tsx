@@ -1,13 +1,23 @@
 "use client";
 
+import "./auth-card.css";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Eye, EyeOff, LoaderCircle, CheckCircle2, ArrowLeft } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LoaderCircle,
+  CheckCircle2,
+  ArrowLeft,
+  Mail,
+  Lock,
+  User,
+  ShieldCheck,
+} from "lucide-react";
 
 interface AuthCardProps {
   initialMode?: "signin" | "signup";
 }
-
 
 const CLERK_PUBLISHABLE_KEY = "pk_test_bWFqb3ItbWFuYXRlZS00OTkxLmNsZXJrLmFjY291bnRzLmRldiQ";
 const DASHBOARD_URL = "https://admin.nexcore-app.com";
@@ -25,7 +35,7 @@ async function getClerkClient(): Promise<any> {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="@clerk/clerk-js"]');
     if (existing) {
-      existing.addEventListener('load', async () => {
+      existing.addEventListener("load", async () => {
         try {
           const clerk = (window as any).Clerk;
           await clerk.load();
@@ -58,9 +68,10 @@ async function getClerkClient(): Promise<any> {
 
 export function NexcoreRobotLogo() {
   return (
-
-    <center><span className="auth-logo-text">Nexcore</span></center>
-
+    <div className="auth-logo">
+      <span className="auth-logo-mark" aria-hidden="true" />
+      <span className="auth-logo-text">Nexcore</span>
+    </div>
   );
 }
 
@@ -87,14 +98,15 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
   const [signUpSuccess, setSignUpSuccess] = useState(false);
 
   useEffect(() => {
-    getClerkClient().then((clerk: any) => {
-      if (clerk && clerk.user) {
-        const url = clerk.buildUrlWithAuth ? clerk.buildUrlWithAuth(DASHBOARD_URL) : DASHBOARD_URL;
-        window.location.href = url;
-      }
-    }).catch(() => {});
+    getClerkClient()
+      .then((clerk: any) => {
+        if (clerk && clerk.user) {
+          const url = clerk.buildUrlWithAuth ? clerk.buildUrlWithAuth(DASHBOARD_URL) : DASHBOARD_URL;
+          window.location.href = url;
+        }
+      })
+      .catch(() => { });
   }, []);
-
 
   function switchMode(newMode: "signin" | "signup") {
     setMode(newMode);
@@ -105,7 +117,7 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
     setSignUpSuccess(false);
   }
 
-  // Handle Sign In submission (static credential denial simulation)
+  // Handle Sign In submission
   async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
     setAuthDeniedMessage("");
@@ -228,7 +240,7 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
   return (
     <div className="auth-page-wrapper">
-      {/* Background Soft Pink Glows */}
+      {/* Background aurora glows */}
       <div className="auth-ambient-glows" aria-hidden="true">
         <div className="auth-glow glow-top-left" />
         <div className="auth-glow glow-top-right" />
@@ -273,7 +285,7 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
           </div>
         ) : mode === "signin" ? (
           /* ================= SIGN IN FORM ================= */
-          <form className="auth-form" onSubmit={handleSignIn} noValidate>
+          <form key="signin" className="auth-form" onSubmit={handleSignIn} noValidate>
             <div className="auth-header">
               <h1>Welcome back</h1>
               <p>Please enter your details to sign in.</p>
@@ -287,21 +299,24 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
             <div className="auth-field">
               <label htmlFor="signin-email">Email</label>
-              <input
-                id="signin-email"
-                type="email"
-                placeholder="Enter your email"
-                autoComplete="email"
-                value={signInEmail}
-                onChange={(e) => {
-                  setSignInEmail(e.target.value);
-                  if (signInErrors.email) {
-                    setSignInErrors((prev) => ({ ...prev, email: "" }));
-                  }
-                  if (authDeniedMessage) setAuthDeniedMessage("");
-                }}
-                className={signInErrors.email ? "input-has-error" : ""}
-              />
+              <div className="auth-input-wrap">
+                <Mail className="auth-input-icon" size={17} aria-hidden="true" />
+                <input
+                  id="signin-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                  value={signInEmail}
+                  onChange={(e) => {
+                    setSignInEmail(e.target.value);
+                    if (signInErrors.email) {
+                      setSignInErrors((prev) => ({ ...prev, email: "" }));
+                    }
+                    if (authDeniedMessage) setAuthDeniedMessage("");
+                  }}
+                  className={signInErrors.email ? "input-has-error" : ""}
+                />
+              </div>
               {signInErrors.email && (
                 <span className="auth-error-text">{signInErrors.email}</span>
               )}
@@ -309,7 +324,8 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
             <div className="auth-field">
               <label htmlFor="signin-password">Password</label>
-              <div className="auth-input-password-wrap">
+              <div className="auth-input-wrap auth-input-password-wrap">
+                <Lock className="auth-input-icon" size={17} aria-hidden="true" />
                 <input
                   id="signin-password"
                   type={showPassword ? "text" : "password"}
@@ -391,29 +407,37 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
           </form>
         ) : (
           /* ================= SIGN UP FORM ================= */
-          <form className="auth-form" onSubmit={handleSignUp} noValidate>
+          <form key="signup" className="auth-form" onSubmit={handleSignUp} noValidate>
             <div className="auth-header">
               <h1>Create your account</h1>
               <p>Step 1 of 3 · Account credentials</p>
+              <div className="auth-steps" aria-hidden="true">
+                <span className="is-active" />
+                <span />
+                <span />
+              </div>
             </div>
 
             <div className="auth-name-grid">
               <div className="auth-field">
                 <label htmlFor="signup-first">First Name</label>
-                <input
-                  id="signup-first"
-                  type="text"
-                  placeholder="Enter your first name"
-                  autoComplete="given-name"
-                  value={signUpFirst}
-                  onChange={(e) => {
-                    setSignUpFirst(e.target.value);
-                    if (signUpErrors.firstName) {
-                      setSignUpErrors((prev) => ({ ...prev, firstName: "" }));
-                    }
-                  }}
-                  className={signUpErrors.firstName ? "input-has-error" : ""}
-                />
+                <div className="auth-input-wrap">
+                  <User className="auth-input-icon" size={17} aria-hidden="true" />
+                  <input
+                    id="signup-first"
+                    type="text"
+                    placeholder="First name"
+                    autoComplete="given-name"
+                    value={signUpFirst}
+                    onChange={(e) => {
+                      setSignUpFirst(e.target.value);
+                      if (signUpErrors.firstName) {
+                        setSignUpErrors((prev) => ({ ...prev, firstName: "" }));
+                      }
+                    }}
+                    className={signUpErrors.firstName ? "input-has-error" : ""}
+                  />
+                </div>
                 {signUpErrors.firstName && (
                   <span className="auth-error-text">{signUpErrors.firstName}</span>
                 )}
@@ -421,20 +445,23 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
               <div className="auth-field">
                 <label htmlFor="signup-last">Last Name</label>
-                <input
-                  id="signup-last"
-                  type="text"
-                  placeholder="Enter your last name"
-                  autoComplete="family-name"
-                  value={signUpLast}
-                  onChange={(e) => {
-                    setSignUpLast(e.target.value);
-                    if (signUpErrors.lastName) {
-                      setSignUpErrors((prev) => ({ ...prev, lastName: "" }));
-                    }
-                  }}
-                  className={signUpErrors.lastName ? "input-has-error" : ""}
-                />
+                <div className="auth-input-wrap">
+                  <User className="auth-input-icon" size={17} aria-hidden="true" />
+                  <input
+                    id="signup-last"
+                    type="text"
+                    placeholder="Last name"
+                    autoComplete="family-name"
+                    value={signUpLast}
+                    onChange={(e) => {
+                      setSignUpLast(e.target.value);
+                      if (signUpErrors.lastName) {
+                        setSignUpErrors((prev) => ({ ...prev, lastName: "" }));
+                      }
+                    }}
+                    className={signUpErrors.lastName ? "input-has-error" : ""}
+                  />
+                </div>
                 {signUpErrors.lastName && (
                   <span className="auth-error-text">{signUpErrors.lastName}</span>
                 )}
@@ -443,20 +470,23 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
             <div className="auth-field">
               <label htmlFor="signup-email">Email</label>
-              <input
-                id="signup-email"
-                type="email"
-                placeholder="Enter your email"
-                autoComplete="email"
-                value={signUpEmail}
-                onChange={(e) => {
-                  setSignUpEmail(e.target.value);
-                  if (signUpErrors.email) {
-                    setSignUpErrors((prev) => ({ ...prev, email: "" }));
-                  }
-                }}
-                className={signUpErrors.email ? "input-has-error" : ""}
-              />
+              <div className="auth-input-wrap">
+                <Mail className="auth-input-icon" size={17} aria-hidden="true" />
+                <input
+                  id="signup-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                  value={signUpEmail}
+                  onChange={(e) => {
+                    setSignUpEmail(e.target.value);
+                    if (signUpErrors.email) {
+                      setSignUpErrors((prev) => ({ ...prev, email: "" }));
+                    }
+                  }}
+                  className={signUpErrors.email ? "input-has-error" : ""}
+                />
+              </div>
               {signUpErrors.email && (
                 <span className="auth-error-text">{signUpErrors.email}</span>
               )}
@@ -464,7 +494,8 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
 
             <div className="auth-field">
               <label htmlFor="signup-password">Password</label>
-              <div className="auth-input-password-wrap">
+              <div className="auth-input-wrap auth-input-password-wrap">
+                <Lock className="auth-input-icon" size={17} aria-hidden="true" />
                 <input
                   id="signup-password"
                   type={showPassword ? "text" : "password"}
@@ -519,6 +550,11 @@ export function AuthCard({ initialMode = "signin" }: AuthCardProps) {
             </div>
           </form>
         )}
+      </div>
+
+      <div className="auth-secure-note">
+        <ShieldCheck size={14} aria-hidden="true" />
+        <span>Secure, encrypted authentication</span>
       </div>
     </div>
   );
