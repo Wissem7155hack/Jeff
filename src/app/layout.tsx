@@ -11,7 +11,7 @@ const siteUrl = "https://www.nexcore-app.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Nexcore — Med Spa Membership & Loyalty App for Aesthetic Practices", template: "%s — Nexcore" },
+  title: { default: "Nexcore — Branded Patient App & Med Spa Growth Platform", template: "%s" },
   description: "The branded mobile app for med spas, laser clinics, and aesthetic skin clinics. Memberships, loyalty rewards, treatment ecommerce, automated offers, and business intelligence in one white-label platform.",
   applicationName: "Nexcore",
   keywords: [

@@ -11,15 +11,25 @@ export function generateStaticParams() {
   return Object.keys(solutions).map((slug) => ({ slug }));
 }
 
+const solutionTitles: Record<string, string> = {
+  ecommerce: "Treatment Ecommerce for Med Spas | Nexcore",
+  "mobile-rewards": "Patient Loyalty & Rewards | Nexcore",
+  memberships: "Med Spa Membership Software | Nexcore",
+  "patient-engagement": "Patient Engagement for Med Spas | Nexcore",
+  "patient-financing": "Patient Financing for Med Spas | Nexcore",
+  "business-intelligence": "Practice Analytics & Business Intelligence | Nexcore",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const solution = solutions[slug];
   if (!solution) return {};
+  const canonical = `/solutions/${slug}/`;
   return {
-    title: solution.eyebrow,
+    title: solutionTitles[slug] ?? solution.eyebrow,
     description: solution.description,
-    alternates: { canonical: `/solutions/${slug}` },
-    openGraph: { title: `${solution.eyebrow} for Aesthetic Practices`, description: solution.description, url: `/solutions/${slug}` },
+    alternates: { canonical },
+    openGraph: { title: solutionTitles[slug] ?? solution.eyebrow, description: solution.description, url: canonical },
   };
 }
 

@@ -168,6 +168,15 @@ img {
   background: currentColor;
 }
 
+/* Animated words: guarantee visible gaps between word spans even with tight letter-spacing */
+.aw-word {
+  display: inline-block;
+  margin-right: 0.28em;
+}
+.aw-word:last-child {
+  margin-right: 0;
+}
+
 .button {
   border: 1px solid transparent;
   min-height: 52px;

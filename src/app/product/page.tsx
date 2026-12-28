@@ -5,9 +5,9 @@ import { DashboardPreview, ImagePhone, ProtopiePhone } from "@/components/produc
 import { solutionNav } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Product Overview",
+  title: "Branded Patient App & Owner Dashboard — Nexcore",
   description: "Explore the Nexcore branded patient app and owner dashboard for treatment ecommerce, rewards, memberships, engagement, financing, and practice insights.",
-  alternates: { canonical: "/product" },
+  alternates: { canonical: "/product/" },
 };
 
 export default function ProductPage() {

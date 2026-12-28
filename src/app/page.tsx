@@ -19,8 +19,8 @@ import { TypeWriter } from "@/components/typewriter";
 import { blogPosts, industryNav } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Med Spa Membership & Loyalty App | Branded Mobile App for Aesthetic Practices",
-  description: "The branded mobile app that helps med spas, laser clinics, and aesthetic skin clinics generate recurring revenue with memberships, rewards, and automated offers. 70% of sales happen after hours — capture them.",
+  title: "Med Spa Membership & Loyalty App | Nexcore",
+  description: "Branded mobile app for med spas, laser clinics, and aesthetic practices. Memberships, loyalty rewards, treatment ecommerce, and automated offers. 70% of sales happen after hours.",
   alternates: { canonical: "/" },
   keywords: ["med spa membership app", "white label app for med spa", "laser clinic membership software", "aesthetic clinic mobile app", "med spa loyalty program software", "med spa rewards app", "branded mobile app for med spa", "clinic membership management software", "med spa recurring revenue software", "patient loyalty app"],
 };

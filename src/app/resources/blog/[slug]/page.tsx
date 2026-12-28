@@ -35,14 +35,19 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
   const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
+  function toISO(dateStr: string): string {
+    const d = new Date(dateStr);
+    return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+  }
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     author: { "@type": "Organization", name: "Nexcore" },
-    publisher: { "@type": "Organization", name: "Nexcore Solutions LLC", url: "https://nexcore-app.com" },
-    datePublished: post.date,
+    publisher: { "@type": "Organization", name: "Nexcore Solutions LLC", url: "https://www.nexcore-app.com" },
+    datePublished: toISO(post.date),
     image: post.image,
   };
 

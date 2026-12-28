@@ -44,4 +44,4 @@ Disallow: /dashboard/
 Disallow: /api/
 Disallow: /_next/
 
-Sitemap: https://nexcore-app.com/sitemap.xml
+Sitemap: https://www.nexcore-app.com/sitemap.xml
