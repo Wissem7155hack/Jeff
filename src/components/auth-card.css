@@ -252,7 +252,7 @@
 .auth-logo-text {
     font-size: 24px;
     font-weight: 700;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.02em;
     background: linear-gradient(180deg, #0d0b14 30%, #4a3a6b);
     -webkit-background-clip: text;
     background-clip: text;
@@ -289,7 +289,7 @@
     font-size: 28px;
     line-height: 1.15;
     font-weight: 650;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     color: var(--ink);
 }
 
@@ -721,7 +721,7 @@
     margin: 0 0 10px;
     font-size: 26px;
     font-weight: 650;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     color: var(--ink);
 }
 
