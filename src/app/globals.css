@@ -2360,6 +2360,10 @@ img {
   line-height: 1.8;
 }
 
+.showcase-copy .text-link {
+  color: #fff;
+}
+
 .showcase-phone {
   display: flex;
   justify-content: center;
@@ -7891,6 +7895,10 @@ body {
   font-size: 17px;
   line-height: 1.7;
   letter-spacing: -.02em;
+}
+
+.nexcore-home .showcase-copy .text-link {
+  color: #fff;
 }
 
 .nexcore-home .showcase-stat {
